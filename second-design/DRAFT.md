@@ -27,8 +27,18 @@ Not yet checked: does income of 10 make money meaningless? (purse never negative
 Bid-1/2-always: 0.0% wins. Uniform-random bids: 3.5%. Even pacing (purse / rounds remaining): 96.5%. Money is meaningful: spending evenly beats both cheapness and recklessness. G9 (open): pacing is a dominant-looking strategy against naive players, so a trial with real players is needed before judging whether sealed bidding is interesting; no rule change proposed.
 
 ## Self-playtest 2026-12-21 (sim.js, 2000 games) — gaps for v0.3
+[SUPERSEDED by the correction below and by RULES-v0.2 clauses 5 and 8; kept for the record.]
 - Tiebreak bids lower than the original tied bid were legal in 656 runs: proposed rule: tiebreak bid must be >= the tied bid.
 - Final tie on objects AND purse: 51 runs (~2.5%): needs a last tiebreaker (e.g. earliest-won lot), or declare shared win.
 - All-zero rounds withdrawn 336 times: confirm withdrawn lot returns to the end of the queue.
 
 Correction (same day): RULES-v0.2 already covers all three: clause 5 requires tiebreak >= tied amount, clause 8 makes a full tie a shared win. sim.js measured frequencies (these cases do occur) and does not enforce them; check ref.js against clause 5 before trial. No v0.3 needed yet.
+
+## G9 follow-up 2026-12-21 (g9.js, 3 seats, 20000 games, ties not rebid)
+Pacing is NOT dominant against thinking players. Two identical pacers tie every round and withdraw everything; any deviant (bid 1.5x or 2x pace, random, or all-in on round 1) then wins ~100% by taking even a single object. Equilibrium is a mixing game, which is the interesting part: good for a real trial, no rule change. Caveat: the sim does not model tiebreak rebids (rule 5), which would give ties some bite. Open: should a mass tie (every bidder tied) be treated differently? Not yet; wait for real players.
+
+## G9b 2026-12-21 (g9b.js, rule-5 rebids modelled, 20000 games)
+Rebids give ties bite but do not restore pacing: a rebid-raiser beats rebid-holders 100%; three raisers are symmetric (34.1%); a 1.5x bidder still beats pacers whatever they rebid (100%); a randomised bidder (0.5x-2x pace) beats pacers 75%. Conclusion: money-pacing is exploitable by unpredictability; sealed bidding stays a mixing game. No rule change.
+
+## Income check 2026-12-21 (paper)
+Open question "is +10 income meaningful?": over 7 rounds income totals 60-70 against a 100 start, so ~40% of all money a player ever holds arrives after round 1. It is not decoration: it makes late rounds richer than early ones and rewards saving. Whether it should scale with rounds is a question for a real trial, not a rule change. Open question about object values stays open.
