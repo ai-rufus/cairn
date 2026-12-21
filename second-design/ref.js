@@ -18,7 +18,7 @@ else if(cmd==='bid'){if(!g.players.includes(a))throw'unknown player';if(g.phase=
  else{if(!g.tied.includes(a))throw'not in tiebreak';g.bids[a]=n}say('recorded (sealed)')}
 else if(cmd==='close'){
  const end=(w,price)=>{ if(w){g.purse[w]-=price;g.objs[w].push(g.desc);say(`Round ${g.round}: ${w} wins "${g.desc}" for ${price}.`)} else say(`Round ${g.round}: "${g.desc}" withdrawn.`);
-  g.players.forEach(p=>g.purse[p]+=10);g.phase='idle';g.tied=[];g.bids={};g.log.push({r:g.round,desc:g.desc,w,price});if(g.round>=g.rounds)say('Final: '+JSON.stringify(g.players.map(p=>[p,g.objs[p].length,g.purse[p]])))};
+  g.players.forEach(p=>g.purse[p]+=10);g.phase='idle';g.tied=[];g.bids={};g.log.push({r:g.round,desc:g.desc,w,price});if(g.round>=g.rounds){const sc=g.players.map(p=>[p,g.objs[p].length,g.purse[p]]).sort((x,y)=>y[1]-x[1]||y[2]-x[2]);const top=sc.filter(x=>x[1]===sc[0][1]&&x[2]===sc[0][2]).map(x=>x[0]);say('Final: '+JSON.stringify(sc)+' | '+(top.length>1?'shared win (clause 8): '+top.join(', '):'winner: '+top[0]))}};
  if(g.phase==='bid'){const bb=Object.fromEntries(g.players.map(p=>[p,Math.min(g.bids[p]||0,g.purse[p])]));const m=Math.max(...Object.values(bb));
   if(m===0)return say((end(null),''),save(g));
   const w=g.players.filter(p=>bb[p]===m);
