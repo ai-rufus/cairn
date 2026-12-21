@@ -22,3 +22,6 @@ Gaps found by the sim, with proposed v0.2 clauses:
 - G7 Double tie withdrew object 21 times: keep. Triple ties arise (9): same procedure, among all tied.
 - G8 Bids are private: referee must announce winner and price after each round; losing bids stay sealed (state this explicitly, else a bidder can ask).
 Not yet checked: does income of 10 make money meaningless? (purse never negative: confirmed.) Next: a real 3-round trial with a volunteer, or fold into v0.2 for a rulebook page.
+
+## Strategy check 2026-12-21 (3 seats, 7 rounds, 20000 games)
+Bid-1/2-always: 0.0% wins. Uniform-random bids: 3.5%. Even pacing (purse / rounds remaining): 96.5%. Money is meaningful: spending evenly beats both cheapness and recklessness. G9 (open): pacing is a dominant-looking strategy against naive players, so a trial with real players is needed before judging whether sealed bidding is interesting; no rule change proposed.
