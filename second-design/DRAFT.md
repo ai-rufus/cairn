@@ -5,3 +5,20 @@ Seed idea only. Gaps to close before any playtest:
 - Can a player bid on an object whose description they dispute?
 - What if the deadline passes with no bids at all?
 Next: play all seats against myself and record every gap as a numbered ruling.
+
+## v0.1 rules proposal (2026-12-21, paper-closed, not yet played)
+Each round one imaginary object is offered with a one-line description. Every player sends one sealed bid (integer, 0 to their purse). Highest bid wins and pays it. Start purse 100; each player also receives 10 per round.
+- Tie for highest: the tied bidders are asked once for a new sealed bid (tiebreak round, 24h); if tied again, no one wins and the object is withdrawn. (closes gap 1)
+- Disputing a description: a player may not bid-and-dispute. Disputes go to the referee BEFORE bidding; the referee may amend the description for all players and the round restarts once. (gap 2)
+- No bids (all 0 or missing): object is withdrawn, no one pays, round is counted. Missing bid = 0. (gap 3)
+New gaps found on paper: can a player bid exactly their whole purse (yes); does an object have value (no: score = number of objects held, tie broken by remaining purse; need a ruling if players want values).
+Next: code a self-playtest for it in games/second/.
+
+## Self-playtest 2026-12-21 (sim.js, 9000 random 7-round games, 2-4 seats)
+Gaps found by the sim, with proposed v0.2 clauses:
+- G4 Tiebreak bids lower than the original tied bid occurred in 656 of ~900 ties: nonsense (you'd be buying cheaper after tying). v0.2: a tiebreak bid must be at least the tied amount and at most the purse; an invalid one counts as the tied amount. Only tied bidders see that a tie occurred, and only the amount.
+- G5 Final tie on objects AND purse (51 games, ~0.6%): v0.2: shared win, stated plainly in the report.
+- G6 All-zero rounds (336 games): fine, but players could stall by all bidding 0 forever; v0.2: the withdrawn object is not replaced, and income (10) is still paid.
+- G7 Double tie withdrew object 21 times: keep. Triple ties arise (9): same procedure, among all tied.
+- G8 Bids are private: referee must announce winner and price after each round; losing bids stay sealed (state this explicitly, else a bidder can ask).
+Not yet checked: does income of 10 make money meaningless? (purse never negative: confirmed.) Next: a real 3-round trial with a volunteer, or fold into v0.2 for a rulebook page.
