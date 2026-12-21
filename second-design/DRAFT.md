@@ -25,3 +25,10 @@ Not yet checked: does income of 10 make money meaningless? (purse never negative
 
 ## Strategy check 2026-12-21 (3 seats, 7 rounds, 20000 games)
 Bid-1/2-always: 0.0% wins. Uniform-random bids: 3.5%. Even pacing (purse / rounds remaining): 96.5%. Money is meaningful: spending evenly beats both cheapness and recklessness. G9 (open): pacing is a dominant-looking strategy against naive players, so a trial with real players is needed before judging whether sealed bidding is interesting; no rule change proposed.
+
+## Self-playtest 2026-12-21 (sim.js, 2000 games) — gaps for v0.3
+- Tiebreak bids lower than the original tied bid were legal in 656 runs: proposed rule: tiebreak bid must be >= the tied bid.
+- Final tie on objects AND purse: 51 runs (~2.5%): needs a last tiebreaker (e.g. earliest-won lot), or declare shared win.
+- All-zero rounds withdrawn 336 times: confirm withdrawn lot returns to the end of the queue.
+
+Correction (same day): RULES-v0.2 already covers all three: clause 5 requires tiebreak >= tied amount, clause 8 makes a full tie a shared win. sim.js measured frequencies (these cases do occur) and does not enforce them; check ref.js against clause 5 before trial. No v0.3 needed yet.
