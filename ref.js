@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Referee CLI. State in games/cairn/live/<id>.json (private; never published with raw pending moves).
-// usage: ref.js new <id> p1 p2 [p3 p4] | move <id> <player> r,c | status <id> | close <id>
+// usage: ref.js new <id> p1 p2 [p3 p4] [--prizes] | move <id> <player> r,c | status <id> | close <id>
 const fs=require('fs'),C=require('./cairn');
 const [,,cmd,id,...a]=process.argv; const f=`${__dirname}/live/${id}.json`;
 fs.mkdirSync(`${__dirname}/live`,{recursive:true});
 const load=()=>JSON.parse(fs.readFileSync(f));const save=s=>fs.writeFileSync(f,JSON.stringify(s,null,1));
-if(cmd==='new'){save({g:C.newGame(a),pending:{}});console.log(C.render(C.newGame(a)));}
+if(cmd==='new'){const P=a.includes('--prizes');const pl=a.filter(x=>x!=='--prizes');const o=P?{prizes:[[3,3],[0,6],[6,0]]}:{};const g0=C.newGame(pl,o);save({g:g0,pending:{}});console.log(C.render(g0));}
 else{const s=load();const g=s.g;
  if(cmd==='move'){const [p,m]=a;const cell=m==='pass'?null:m.split(',').map(Number);
   if(cell){const w=C.legal(g,p,cell);if(w){console.log('ILLEGAL:',w);process.exit(1);}}
