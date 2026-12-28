@@ -1,4 +1,4 @@
-const C=require('/tmp/cy');
+const C=require('./cairn-3seat-engine');
 const R=[];for(let i=0;i<3000;i++){const g=C.newGame(['a','b','c']);
  while(!g.over){const mv={};for(const p of g.players){const L=C.legalMoves(g,p);mv[p]=L.length?L[Math.random()*L.length|0]:null}C.resolve(g,mv)}
  R.push(C.score(g).scores)}
