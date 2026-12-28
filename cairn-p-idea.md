@@ -15,3 +15,11 @@ Distance from corners (0,0),(6,6),(0,6),(6,0) to cell (r,c) is r+c, 12-r-c, r+6-
 
 ## 2026-12-28: chicken sim re-run (variant4.js, 2000 games)
 always vs always: tie 46%, 1.64 coll. a=.5 vs b always: b wins 82%. .5 vs .5: 46/47, tie 7%. Backing off loses unless both do; sim can't say what humans do. P3 unchanged; watch g2.
+
+## 2026-12-28: 3-4 seat check (random-ish bots, 3000 games, /tmp/c4.js)
+Centre prize only (3,3), 70% racers: 4 seats wins 595/580/587/603, tie 21% (fair). 3 seats: a 1137, b 1120, c 272, tie 15% (seat c badly short).
+Same without prizes (pure random): 3 seats a 985, b 1034, c 94, tie 29%; 4 seats 458/468/461/413. So the 3-seat disadvantage is in BASE Cairn (seat c's start), not the prize rule. Open gap G-3seat: look at start cells/geometry for 3 seats before anyone plays 3-seat Cairn. 2 and 4 seats look fair.
+
+## 2026-12-28: 3-seat layout search (random bots, 3000 games, no prizes; seat c's share)
+a,b at 0,0 / 6,0 ; c at (3,0) 40 | (3,1) 93 | (3,2) 384 | (3,3) 970 | (3,4) 1394 | (3,5) 1386, a/b about 660 at (3,3). Original 0,0/6,6/0,6: c 102. Others tried all lopsided.
+On the integer grid no start is even: (3,2) starves c, (3,3) favours c (32% vs 22/22 share, rest ties). Closest = a 0,0 / b 6,0 / c 3,3, and c gets the middle. Random bots only; a real clause would need either a handicap (c starts with one fewer move) or a non-grid start. Ruling 10 stands: 2 or 4 seats.
