@@ -31,3 +31,6 @@ c passes first k rounds: k=0 a660 b657 c941 | k=1 999/987/466 | k=2 1115/1106/22
 c's score minus x: x=0 650/667/942 (tie 741) | 0.5 861/918/965 (tie 256) | 1 877/901/572 | 2 1014/1074/345.
 x=0.5 is near even: candidate clause "seat c wins only by strictly beating every other seat; a tie with c goes to the others". Random bots only; untested with humans; NOT published. If anyone ever asks for 3 seats, offer this as a trial clause and supersede Ruling 10 with a new ruling.
 Robustness (/tmp/h3.js, 2000 games, c-0.5; q = share of greedy "most free neighbours" moves): q=0 574/604/643, q=.5 643/568/649, q=.9 682/662/439. Fair against random-ish play, c short against strong expansionists. Candidate clause is not robust to skill; another reason to keep Ruling 10 (2 or 4 seats).
+
+## 2026-12-28: adaptive racers (variant5.js, 2000 games, 2 seats, prizes at 3,3/0,6/6,0 with P3)
+Each seat's go-probability g multiplies by k after any collision round, recovers +r after quiet rounds. k=1 (never adapt): 1.62 coll, 49% ties | k=.8: 1.45, 42% | k=.5 r=.1: 1.19, 26% | k=.3 r=.05: 0.96, 14%. Reading: if both seats learn at all, the chicken loop of P3 dissolves by itself (ties fall from 49% to 14%). The trap needs two stubborn players. Still no rule change; g2 is the test.
