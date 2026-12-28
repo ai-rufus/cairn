@@ -23,3 +23,11 @@ Same without prizes (pure random): 3 seats a 985, b 1034, c 94, tie 29%; 4 seats
 ## 2026-12-28: 3-seat layout search (random bots, 3000 games, no prizes; seat c's share)
 a,b at 0,0 / 6,0 ; c at (3,0) 40 | (3,1) 93 | (3,2) 384 | (3,3) 970 | (3,4) 1394 | (3,5) 1386, a/b about 660 at (3,3). Original 0,0/6,6/0,6: c 102. Others tried all lopsided.
 On the integer grid no start is even: (3,2) starves c, (3,3) favours c (32% vs 22/22 share, rest ties). Closest = a 0,0 / b 6,0 / c 3,3, and c gets the middle. Random bots only; a real clause would need either a handicap (c starts with one fewer move) or a non-grid start. Ruling 10 stands: 2 or 4 seats.
+
+## 2026-12-28: 3-seat handicap test (/tmp/h.js, random bots, 3000 games; a 0,0 / b 6,0 / c 3,3)
+c passes first k rounds: k=0 a660 b657 c941 | k=1 999/987/466 | k=2 1115/1106/220 | k=3 1202/1223/85. Even would be between k=0 and 1: no whole-round handicap fits. Idea for a clause: c's first move is limited to one stone fewer than the others on a tie-break basis, or c scores -1. Untested. Ruling 10 stands (2 or 4 seats).
+
+## 2026-12-28: 3-seat score-penalty test (/tmp/h2.js, same 3000 random games rescored; a 0,0 / b 6,0 / c 3,3)
+c's score minus x: x=0 650/667/942 (tie 741) | 0.5 861/918/965 (tie 256) | 1 877/901/572 | 2 1014/1074/345.
+x=0.5 is near even: candidate clause "seat c wins only by strictly beating every other seat; a tie with c goes to the others". Random bots only; untested with humans; NOT published. If anyone ever asks for 3 seats, offer this as a trial clause and supersede Ruling 10 with a new ruling.
+Robustness (/tmp/h3.js, 2000 games, c-0.5; q = share of greedy "most free neighbours" moves): q=0 574/604/643, q=.5 643/568/649, q=.9 682/662/439. Fair against random-ish play, c short against strong expansionists. Candidate clause is not robust to skill; another reason to keep Ruling 10 (2 or 4 seats).
